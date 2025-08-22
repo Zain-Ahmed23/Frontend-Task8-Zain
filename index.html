@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master - Test Your Knowledge!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Audio Elements -->
+    <audio id="background-music" loop>
+        <source
+            src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjIwLjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAAFbgBtbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1t//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjM1AAAAAAAAAAAAAAAAJAYAAAAAAAAABW4A"
+            type="audio/mpeg">
+    </audio>
+    <audio id="correct-sound">
+        <source
+            src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjIwLjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAAFbgBtbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1t//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjM1AAAAAAAAAAAAAAAAJAYAAAAAAAAABW4A"
+            type="audio/mpeg">
+    </audio>
+    <audio id="wrong-sound">
+        <source
+            src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjIwLjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAAFbgBtbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1t//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjM1AAAAAAAAAAAAAAAAJAYAAAAAAAAABW4A"
+            type="audio/mpeg">
+    </audio>
+    <audio id="time-up-sound">
+        <source
+            src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjIwLjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAAFbgBtbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1t//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjM1AAAAAAAAAAAAAAAAJAYAAAAAAAAABW4A"
+            type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <div class="home-content">
+                <h1 class="title">🎯 Quiz Master</h1>
+                <p class="subtitle">Test your knowledge with our exciting quiz!</p>
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon">⏱️</span>
+                        <span>30 seconds per question</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📊</span>
+                        <span>Instant results</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📱</span>
+                        <span>Mobile friendly</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🌐</span>
+                        <span id="question-source">Loading questions...</span>
+                    </div>
+                </div>
+
+                <div class="category-selection">
+                    <label for="category-select">Select Category:</label>
+                    <select id="category-select" class="category-dropdown">
+                        <option value="general">General Knowledge</option>
+                        <option value="9">Science</option>
+                        <option value="18">Computer Science</option>
+                        <option value="23">History</option>
+                        <option value="17">Science & Nature</option>
+                        <option value="22">Geography</option>
+                        <option value="12">Music</option>
+                        <option value="14">Television</option>
+                        <option value="15">Video Games</option>
+                        <option value="27">Animals</option>
+                    </select>
+
+                </div>
+
+                <div class="start-flex">
+                    <div class="sound-controls">
+                        <button id="toggle-sound" class="btn btn-secondary" title="Toggle Background Music">🎵</button>
+                    </div>
+
+                    <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <h2>Question <span id="question-number">1</span> of <span id="total-questions">5</span></h2>
+                    <div class="timer-container">
+                        <div class="timer-icon">⏰</div>
+                        <div class="timer" id="timer">30</div>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="progress-text" id="progress-text">0%</span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h3 id="question-text">Loading question...</h3>
+
+                <!-- Skeleton Loading -->
+                <div id="skeleton-loading" class="skeleton-loading">
+                    <div class="skeleton-question"></div>
+                    <div class="skeleton-options">
+                        <div class="skeleton-option"></div>
+                        <div class="skeleton-option"></div>
+                        <div class="skeleton-option"></div>
+                        <div class="skeleton-option"></div>
+                    </div>
+                </div>
+
+                <div class="hint-container" id="hint-container" style="display: none;">
+                    <div class="hint-content">
+                        <span class="hint-icon">💡</span>
+                        <span id="hint-text">Hint text here</span>
+                    </div>
+                </div>
+                <div class="options-container" id="options-container" style="display: none;">
+                    <!-- Options will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button id="prev-btn" class="btn btn-secondary">← Previous</button>
+                <button id="hint-btn" class="btn btn-secondary">💡 Show Hint</button>
+                <button id="next-btn" class="btn btn-primary">Next →</button>
+                <button id="submit-btn" class="btn btn-success" style="display: none;">Submit Quiz</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-content">
+                <div id="win-message" class="win-message" style="display: none;">
+                    <h2>🎉 Congratulations! You Won! 🎉</h2>
+                    <p class="win-subtitle">Excellent performance! You're a quiz master!</p>
+                </div>
+                <div id="lose-message" class="lose-message" style="display: none;">
+                    <h2>😔 Better Luck Next Time!</h2>
+                    <p class="lose-subtitle">Keep practicing to improve your score!</p>
+                </div>
+
+                <div class="score-container">
+                    <div class="score-circle">
+                        <span id="score-percentage">0%</span>
+                    </div>
+                    <p class="score-text">You scored <span id="score-fraction">0/10</span></p>
+                </div>
+
+                <div class="results-summary">
+                    <div class="result-item correct">
+                        <span class="result-icon">✅</span>
+                        <span>Correct: <span id="correct-count">0</span></span>
+                    </div>
+                    <div class="result-item incorrect">
+                        <span class="result-icon">❌</span>
+                        <span>Incorrect: <span id="incorrect-count">0</span></span>
+                    </div>
+                </div>
+
+                <div class="answers-review" id="answers-review">
+                    <!-- Review will be populated by JavaScript -->
+                </div>
+
+                <div class="action-buttons">
+                    <button id="restart-btn" class="btn btn-primary">Take Quiz Again</button>
+                    <button id="home-btn" class="btn btn-secondary">Back to Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lose Game Screen -->
+        <div id="lose-screen" class="screen">
+            <div class="lose-content">
+                <div class="lose-icon">⏰</div>
+                <h2>Time's Up!</h2>
+                <p class="lose-message">You ran out of time on this question. Better luck next time!</p>
+
+                <div class="current-question-info">
+                    <h3>Question <span id="lose-question-number">1</span></h3>
+                    <p id="lose-question-text">Question text here</p>
+                    <div class="correct-answer-display">
+                        <span class="correct-label">Correct Answer:</span>
+                        <span id="lose-correct-answer">Answer here</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="try-again-btn" class="btn btn-primary">Try Again</button>
+                    <button id="lose-home-btn" class="btn btn-secondary">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio-generator.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
